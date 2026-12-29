@@ -1,0 +1,91 @@
+@import "tailwindcss";
+
+/* Neo-brutalist tokens, same palette as the portfolio site. */
+@theme {
+  --color-paper: #f3efe7;
+  --color-card: #fffdf8;
+  --color-ink: #222222;
+  --color-muted: #5c5850;
+  --color-yellow: #e3c27a;
+  --color-pink: #d9a09a;
+  --color-blue: #a9c1cc;
+  --color-green: #b8c4a0;
+  --color-lilac: #c8bfd8;
+  --font-sans: Archivo, "Segoe UI", system-ui, -apple-system, sans-serif;
+}
+
+html,
+body {
+  margin: 0;
+  width: 380px;
+  background: var(--color-paper);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  font-size: 13px;
+}
+
+/* Dotted page texture, cheap enough for a popup. */
+body {
+  background-image: radial-gradient(rgba(34, 34, 34, 0.09) 1px, transparent 1px);
+  background-size: 14px 14px;
+}
+
+/* The one real component class: 2px border + hard shadow. */
+.bx {
+  border: 2px solid var(--color-ink);
+  box-shadow: 3px 3px 0 var(--color-ink);
+  background: var(--color-card);
+}
+
+.btn {
+  border: 2px solid var(--color-ink);
+  box-shadow: 2px 2px 0 var(--color-ink);
+  background: var(--color-card);
+  color: var(--color-ink);
+  font-weight: 600;
+  padding: 6px 10px;
+  cursor: pointer;
+  transition: transform 0.08s ease, box-shadow 0.08s ease;
+}
+.btn:hover:not(:disabled) {
+  transform: translate(-1px, -1px);
+  box-shadow: 3px 3px 0 var(--color-ink);
+}
+.btn:active:not(:disabled) {
+  transform: translate(2px, 2px);
+  box-shadow: 0 0 0 var(--color-ink);
+}
+.btn:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+
+.field {
+  width: 100%;
+  border: 2px solid var(--color-ink);
+  background: var(--color-card);
+  padding: 5px 7px;
+  font: inherit;
+  color: inherit;
+}
+.field:focus-visible,
+.btn:focus-visible {
+  outline: 2px solid #6b5bd2;
+  outline-offset: 2px;
+}
+
+.label {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-muted);
+}
+
+::-webkit-scrollbar {
+  width: 10px;
+}
+::-webkit-scrollbar-thumb {
+  background: var(--color-ink);
+  border: 2px solid var(--color-paper);
+}

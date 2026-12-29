@@ -1,0 +1,30 @@
+{
+  "name": "applytrack",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Save a job posting from LinkedIn, Indeed or Naukri in one click and track it through to offer.",
+  "type": "module",
+  "scripts": {
+    "build": "node scripts/build.js",
+    "dev": "node scripts/build.js --watch",
+    "clean": "rm -rf dist",
+    "test": "node --test \"test/*.test.js\"",
+    "preview": "vite --config vite.preview.config.js",
+    "zip": "npm run build && node scripts/zip.js",
+    "parse": "node scripts/parse-file.js",
+    "keygen": "node scripts/keygen.js",
+    "zip:store": "npm run build && node scripts/zip.js --store",
+    "build:demo": "VITE_DEMO=1 vite build --config vite.preview.config.js --base ./ --outDir ../../demo-dist --emptyOutDir"
+  },
+  "dependencies": {
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "devDependencies": {
+    "@tailwindcss/vite": "^4.3.4",
+    "@vitejs/plugin-react": "^6.2.1",
+    "jsdom": "^28.0.0",
+    "tailwindcss": "^4.3.4",
+    "vite": "^8.3.5"
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "manifest_version": 3,
+  "name": "ApplyTrack — job application tracker",
+  "version": "0.1.0",
+  "description": "Save a job posting in one click and track it from Saved to Offer. No account, no server — your data stays in your browser.",
+  "action": {
+    "default_title": "ApplyTrack",
+    "default_popup": "popup/index.html",
+    "default_icon": { "16": "icons/16.png", "48": "icons/48.png", "128": "icons/128.png" }
+  },
+  "icons": { "16": "icons/16.png", "48": "icons/48.png", "128": "icons/128.png" },
+  "background": { "service_worker": "background.js", "type": "module" },
+  "permissions": ["storage", "alarms", "notifications", "activeTab", "scripting"],
+  "host_permissions": [
+    "https://*.linkedin.com/*",
+    "https://*.indeed.com/*",
+    "https://*.indeed.co.uk/*",
+    "https://*.naukri.com/*"
+  ],
+  "content_scripts": [
+    {
+      "matches": [
+        "https://*.linkedin.com/jobs/*",
+        "https://*.indeed.com/*",
+        "https://*.indeed.co.uk/*",
+        "https://*.naukri.com/job-listings-*"
+      ],
+      "js": ["content.js"],
+      "run_at": "document_idle"
+    }
+  ]
+}
